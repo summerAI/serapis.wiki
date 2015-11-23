@@ -50,6 +50,8 @@ Note the API Key, you'll need it in the next step.
    
    This file will not be checked into the repository, but needs to be uploaded to the lambda instance.
 
+### Setting up AWS Lambda
+
 ```sh
 aws lambda create-function \
 --region us-east-1 \

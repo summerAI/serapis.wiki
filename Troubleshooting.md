@@ -8,10 +8,10 @@
 
 ### Deploying Lambda functions
 
-* 1. Generally make sure everything always uses the US Standard Region (that's North Virginia, or `us-east-1`). 
+* Generally make sure everything always uses the US Standard Region (that's North Virginia, or `us-east-1`). 
 * If you see an error saying `Function not found: arn:aws:lambda:us-east-1:717477695429:function:WordTask`, you might have the wrong credentials. Check your `~/.aws/credentials` file and see if the default credentials are the ones of the IAM user you created. If not, add them with a different section key, ie.
    
-   ```
+   ```ini
    [wordnik]
    aws_access_key_id = AKIA...
    aws_secret_access_key = ...

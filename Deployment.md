@@ -38,15 +38,15 @@ Follow the steps in [[Configuration]] to clone and configure your local code bas
 
 ### 6. Set up your configuration file.
 
-In `wordnik/config/default.yaml`, change `ec2_ip` to to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambda_function_name` variable and the `bucket` to use for messaging. Save. 
+In `serapis/config/default.yaml`, change `ec2_ip` to to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambda_function_name` variable and the `bucket` to use for messaging. Save. 
 
 ### 7. Pack your code for deployment
 
-Run `fab pack`. This will log in to the EC2 instance, install all dependencies and zip them. Finally it will download the zip file and add the code. This will create a file called `wordnik.lambda.zip`. 
+Run `fab pack`. This will log in to the EC2 instance, install all dependencies and zip them. Finally it will download the zip file and add the code. This will create a file called `serapis.lambda.zip`. 
 
 ### 8. Set up an S3 bucket
 
-Run `python wording/setup.py` to create an S3 bucket called `ai.summer.1mwords.test` (or whatever is in `wordnik/config/default.yaml`).
+Run `python serapis/setup.py` to create an S3 bucket called `ai.summer.1mwords.test` (or whatever is in `serapis/config/default.yaml`).
 
 ### 9. Setting up AWS Lambda
 
@@ -56,7 +56,7 @@ Run `python wording/setup.py` to create an S3 bucket called `ai.summer.1mwords.t
 aws lambda create-function \
 --region us-east-1 \
 --function-name WordTask \  # Change to the name of your task
---zip-file fileb://wordnik.lambda.zip \
+--zip-file fileb://serapis.lambda.zip \
 --handler lambda_handler.handler \   # This refers to the handler() method in lambda_handler.py, don't change.
 --runtime python2.7 \
 --timeout 600 \ 
@@ -84,7 +84,7 @@ aws lambda add-permission
 ### 10. Deploy
 
 1. Commit your commits -- We will use the current HEAD of your working git branch, if you have any uncommited files, they will not be deployed!
-2. If you didn't add or change anything in `requirements.txt`, run `fab update` to update the `wordnik.lambda.zip` with your current code (otherwise, run `fab pack`).
+2. If you didn't add or change anything in `requirements.txt`, run `fab update` to update the `serapis.lambda.zip` with your current code (otherwise, run `fab pack`).
 2. Upload the last zip file with `fab deploy`.
 
 You can of course do all of these steps in one with `fab pack deploy` or `fab update deploy`.

@@ -1,5 +1,7 @@
 These are the steps you need to follow to set up deployment of this package to AWS Lambda for the first time. Note that if you only want to run the code locally, you can safely ignore this page and head over to [[Configuration]].
 
+If you only want to deploy the code on an existing setup, you will only need steps 
+
 ### 1. Set up IAM
 
 1. Create a user on [AWS IAM](https://console.aws.amazon.com/iam/home?region=us-east-1#users).
@@ -10,7 +12,7 @@ These are the steps you need to follow to set up deployment of this package to A
 - [ ] `@TODO` Write how to install and configure AWS command line tools
 - [ ] `@TODO` Mention different profiles
 
-### Create an EC2 t2.m instance.
+### 3. Create an EC2 t2.m instance.
 
 Because our project uses libraries that are compiled (e.g. `Scikit-learn`), we need to compile them on the same environment as used by Lambda, in this case, Amazon Linux AMI version. It's sufficient to use the smallest possible instance, currently `t2.micro` (it's free!). Launch it and note the IP address:
 
@@ -26,29 +28,29 @@ and follow the instructions. This should create `~/.ssh/id_rsa` (your private ke
 
 - [ ] `@TODO` Detail how to upload public keys to server
 
-### Create an account on [Diffbot](http://diffbot.com) 
+### 4. Create an account on [Diffbot](http://diffbot.com) 
 
 Note the API Key, you'll need it in the next step.
 
-### Set up your local code. 
+### 5. Set up your local code. 
 
 Follow the steps in [[Configuration]] to clone and configure your local code base.
 
-### Set up your `fabfile.py`
+### 6. Set up your `fabfile.py`
 
 Open `fabfile.py` and change the IP in `env.hosts` to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambdafunction` variable. Save.
 
 - [ ] `@TODO` Update this if we change this to using `config.yaml`
 
-### Pack your code for deployment
+### 7. Pack your code for deployment
 
 Run `fab pack`. This will log in to the EC2 instance, install all dependencies and zip them. Finally it will download the zip file and add the code. This will create a file called `wordnik.lambda.zip`. 
 
-### Set up an S3 bucket
+### 8. Set up an S3 bucket
 
 Run `python wording/setup.py` to create an S3 bucket called `ai.summer.1mwords.test` (or whatever is in `wordnik/config/default.yaml`).
 
-### Setting up AWS Lambda
+### 9. Setting up AWS Lambda
 
 1. First, create the function:
   
@@ -81,7 +83,7 @@ aws lambda add-permission
 --source-account 012345678912  # The account ID -- that's the 12-digit number in your role ARN.
 ```
 
-### Deploy
+### 10. Deploy
 
 1. Commit your commits -- We will use the current HEAD of your working git branch, if you have any uncommited files, they will not be deployed!
 2. If you didn't add or change anything in `requirements.txt`, run `fab update` to update the `wordnik.lambda.zip` with your current code (otherwise, run `fab pack`).

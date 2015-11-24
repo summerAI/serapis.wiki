@@ -29,37 +29,7 @@ Note the API Key, you'll need it in the next step.
 
 ### Set up your local code. 
 
-1. First, clone the repository
-   
-   ```sh
-   git clone https://github.com/summerAI/wordnik.git
-   ```
-
-2. Set up a virtual environment:
-   
-   ```sh
-   pip install -U virtualenvwrapper
-   source virtualenvwrapper.sh  # Put that into your ~/.bash_profile
-   mkvirtualenv wordnik
-   workon wordnik
-   ```
-   
-3. Set up your environment and download corpora if needed - see the [[Troubleshooting Guide|Troubleshooting#errors-during-pip-install]] if this fails.
-   
-   ```sh
-   pip install -r requirements.txt
-   python -m textblob.download_corpora
-   ```
-
-4. Create a file called `wordnik/config/credentials.yaml` and add the AWS and Diffbot keys to this file:
-   
-   ```yaml
-   aws_access_key: AKIA...
-   aws_access_secret: ...
-   diffbot: ...
-   ```
-   
-   This file will not be checked into the repository, but needs to be uploaded to the lambda instance.
+Follow the steps in [[Configuration]] to clone and configure your local code base.
 
 ### Set up your `fabfile.py`
 

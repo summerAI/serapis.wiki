@@ -1,13 +1,14 @@
 These are the steps you need to follow to set up deployment of this package to AWS Lambda for the first time. Note that if you only want to run the code locally, you can safely ignore this page and head over to [[Configuration]].
 
-
-### Set up IAM
+### 1. Set up IAM
 
 1. Create a user on [AWS IAM](https://console.aws.amazon.com/iam/home?region=us-east-1#users).
 2. Create a [Role](https://console.aws.amazon.com/iam/home?region=us-east-1#roles) called `lambda_basic_execution` and grant it the `AWS Lambda - Basic Execution` permission. Note the **Role ARN** (something like `arn:aws:iam::012345678912:role/lambda_basic_execution`).
 
+### 2. Set up your AWS command line tools.
 
-### Set up your AWS command line tools.
+- [ ] Write how to install and configure AWS command line tools
+- [ ] Mention different profiles
 
 ### Create an EC2 t2.m instance.
 
@@ -23,6 +24,8 @@ ssh-keygen -t rsa
 
 and follow the instructions. This should create `~/.ssh/id_rsa` (your private key -- don't share this!) and `~/.ssh/id_rsa.pub` -- your public key which the server needs to know.
 
+- [ ] Detail how to upload public keys to server
+
 ### Create an account on [Diffbot](http://diffbot.com) 
 
 Note the API Key, you'll need it in the next step.
@@ -34,6 +37,8 @@ Follow the steps in [[Configuration]] to clone and configure your local code bas
 ### Set up your `fabfile.py`
 
 Open `fabfile.py` and change the IP in `env.hosts` to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambdafunction` variable. Save.
+
+- [ ] Update this if we change this to using `config.yaml`
 
 ### Pack your code for deployment
 

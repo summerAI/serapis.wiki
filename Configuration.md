@@ -20,7 +20,7 @@
    python -m textblob.download_corpora
    ```
 
-4. Create a file called `wordnik/config/credentials.yaml` and add your [Diffbot](http://www.diffbot.com) API key to this file:
+4. Create a file called `serapis/config/credentials.yaml` and add your [Diffbot](http://www.diffbot.com) API key to this file:
    
    ```yaml
    diffbot: ...

@@ -36,11 +36,9 @@ Note the API Key, you'll need it in the next step.
 
 Follow the steps in [[Configuration]] to clone and configure your local code base.
 
-### 6. Set up your `fabfile.py`
+### 6. Set up your configuration file.
 
-Open `fabfile.py` and change the IP in `env.hosts` to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambdafunction` variable. Save.
-
-- [ ] `@TODO` Update this if we change this to using `config.yaml`
+In `wordnik/config/default.yaml`, change `ec2_ip` to to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambda_function_name` variable and the `bucket` to use for messaging. Save. 
 
 ### 7. Pack your code for deployment
 

@@ -7,8 +7,8 @@ These are the steps you need to follow to set up deployment of this package to A
 
 ### 2. Set up your AWS command line tools.
 
-- [ ] Write how to install and configure AWS command line tools
-- [ ] Mention different profiles
+- [ ] `@TODO` Write how to install and configure AWS command line tools
+- [ ] `@TODO` Mention different profiles
 
 ### Create an EC2 t2.m instance.
 
@@ -24,7 +24,7 @@ ssh-keygen -t rsa
 
 and follow the instructions. This should create `~/.ssh/id_rsa` (your private key -- don't share this!) and `~/.ssh/id_rsa.pub` -- your public key which the server needs to know.
 
-- [ ] Detail how to upload public keys to server
+- [ ] `@TODO` Detail how to upload public keys to server
 
 ### Create an account on [Diffbot](http://diffbot.com) 
 
@@ -38,7 +38,7 @@ Follow the steps in [[Configuration]] to clone and configure your local code bas
 
 Open `fabfile.py` and change the IP in `env.hosts` to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambdafunction` variable. Save.
 
-- [ ] Update this if we change this to using `config.yaml`
+- [ ] `@TODO` Update this if we change this to using `config.yaml`
 
 ### Pack your code for deployment
 

@@ -17,7 +17,7 @@
    
    ```sh
    pip install -r requirements.txt
-   python -m textblob.download_corpora
+   pip install -r requirements-dev.txt
    ```
 
 4. Create a file called `serapis/config/credentials.yaml` and add your [Diffbot](http://www.diffbot.com) API key to this file:

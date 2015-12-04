@@ -33,4 +33,12 @@
    aws_access_secret: ...
    ```
 
+5. You can also set the `WORDNIK_CONFIG` environment variable to `dev`:
+
+   ```sh
+   export WORDNIK_CONFIG=dev
+   ```
+
+   this way you can omit the `--config dev` parameter when [[testing locally|Testing]].
+
 Excellent! You can now [[run a test|Testing]].

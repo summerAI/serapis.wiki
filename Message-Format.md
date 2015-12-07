@@ -29,4 +29,6 @@ All messages should be a subset of the following object:
 }
 ```
 
+### String encoding
+
 All strings are expected to be UTF-8 encoded when the message is saved to S3 or to database, and Unicode strings when within the application. If the application requires strings to be UTF-8 encoded for some operation, it will be clearly marked in the code.

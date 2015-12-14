@@ -16,20 +16,20 @@ All messages should be a subset of the following object:
         quotes: bool
         readability: float # Reading score
       }
+      variants: [...] # List of spelling variants in this document
       sentences: [ # List of sentences mentioning the term
         {
         s: str
+        s_clean: str # Cleaned sentence, search terms replaced with '_TERM_'
         frd: float # likelihood of this sentence being an FRD
         pos_tags: str # Penn Treebank tagged sentence in format 'A/DT _TERM_/JJ culture/NN is/VBZ'
-        rating: float
+        rating: float # Rating of the FRD
         }
       ]
     }
   ]
 }
 ```
-
-Where `rating` is the ultimate FRD rating.
 
 ### String encoding
 

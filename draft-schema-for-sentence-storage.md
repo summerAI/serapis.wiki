@@ -7,7 +7,7 @@ Thinking of this as an example for eventual storage of sentences in ES:
             crawlDate: Thu Dec 17 2015 09:39:49 GMT-0800 (PST),
             documentId: 18090397, (maybe? do we care about how many sentences from same document? probably can derive from url)
         },
-        date: Thu Dec 17 2015 09:39:49 GMT-0800 (PST),
+        pub_date: Thu Dec 17 2015 09:39:49 GMT-0800 (PST),
         author: (this might be hard to get)
         rating: 4680.776,
         url: "http://www.gutenberg.org/ebooks/19031", 

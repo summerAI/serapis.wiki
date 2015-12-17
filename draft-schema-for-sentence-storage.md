@@ -3,7 +3,7 @@ Thinking of this as an example for eventual storage of sentences in ES:
     {
         metadata: {
             searchAPI: [e.g. "bing search", "diffbot"],
-            sourceTitle: [e.g. Wall Street Journal],
+            sourceTitle: [e.g. "Wall Street Journal"],
             crawlDate: Thu Dec 17 2015 09:39:49 GMT-0800 (PST),
             documentId: 18090397, (maybe? do we care about how many sentences from same document? probably can derive from url)
         },

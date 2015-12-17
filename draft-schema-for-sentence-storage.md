@@ -8,7 +8,8 @@ Thinking of this as an example for eventual storage of sentences in ES:
             documentId: 18090397, (maybe? do we care about how many sentences from same document? probably can derive from url)
         },
         pub_date: Thu Dec 17 2015 09:39:49 GMT-0800 (PST),
-        author: (this might be hard to get)
+        author: (this might be hard to get),
+        exampleType: ["frd", "exemplar", "opinionary"],
         rating: 4680.776,
         url: "http://www.gutenberg.org/ebooks/19031", 
         word: "mustard",

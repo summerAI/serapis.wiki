@@ -3,11 +3,14 @@ All messages should be a subset of the following object:
 ```yaml
 {
   word: str
+  crawl_date: str # ISO8601-formatted
   urls: [ # list of URL objects
     {
       url: str
       title: str
       author: str
+      source: str  # e.g. "The Atlantic" or abcxyz.com
+      search_provider: str  # e.g. 'google'
       date: str # ISO8601-formatted
       doc: str # contains the cleaned body of the URL
       features: {

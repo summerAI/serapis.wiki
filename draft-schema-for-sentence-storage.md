@@ -16,7 +16,6 @@ Thinking of this as an example for eventual storage of sentences in ES:
         wordVariants: ["Mustard"],
         text: "of mustard flour, and 1-1/2 lbs. of wheaten flour, made into a stiff paste, with the requisite quantity of water, in which the bay-salt is previously dissolved, forms the so-called _genuine Durham mustard_, sold in pots.",
         frd_rating: 97.2,
-        sentence_type: "FRD",
         exampleId: 1170314147,
         title: "A Treatise on Adulterations of Food, and Culinary Poisons Exhibiting the Fraudulent Sophistications of Bread, Beer, Wine, Spiritous Liquors, Tea, Coffee, Cream, Confectionery, Vinegar, Mustard, Pepper, Cheese, Olive Oil, Pickles, and Other Articles Employed in Domestic Economy"
     }

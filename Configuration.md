@@ -32,8 +32,16 @@
    aws_access_key: AKIA...
    aws_access_secret: ...
    ```
+5. Install corpora required by [NLTK](www.nltk.org)
+   
+   ```sh
+   fab install_corpora
+   ```
 
-5. You can also set the `WORDNIK_CONFIG` environment variable to `dev`:
+   This will  install them into a folder called `nltk_data/`. You can see in `serapis/config/default.yaml` which corpora will be installed.
+
+
+6. You can also set the `WORDNIK_CONFIG` environment variable to `dev`:
 
    ```sh
    export WORDNIK_CONFIG=dev

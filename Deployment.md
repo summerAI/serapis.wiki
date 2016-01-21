@@ -9,8 +9,13 @@ If you only want to deploy the code on an existing setup, you will only need ste
 
 ### 2. Set up your AWS command line tools.
 
-- [ ] `@TODO` Write how to install and configure AWS command line tools
-- [ ] `@TODO` Mention different profiles
+The [AWS command line tools](https://aws.amazon.com/documentation/cli/) will be installed when you run `pip install -r requirements-dev.txt`. To configure them, run
+
+```sh
+aws configure --profile wordnik
+```
+
+and enter the access key and secret of the user you created in AWS IAM.
 
 ### 3. Create an EC2 t2.m instance.
 

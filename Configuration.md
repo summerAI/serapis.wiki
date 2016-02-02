@@ -32,6 +32,20 @@
    aws_access_key: AKIA...
    aws_access_secret: ...
    ```
+
+  Set up buckets on s3:
+
+  ```
+  s3.create_bucket(Bucket='wordnik.1m.frd_models')  # for packaged models
+  s3.create_bucket(Bucket='ai.summer.1mwords')  # for word json objects
+  ```
+
+  Add those bucket names to `default.yaml`:
+  ```
+  model_s3_bucket: wordnik.1m.frd_models
+  bucket: ai.summer.1mwords
+  ```
+
 5. Install corpora required by [NLTK](www.nltk.org)
    
    ```sh

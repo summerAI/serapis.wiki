@@ -24,7 +24,8 @@ All messages should be a subset of the following object:
         {
         s: str
         s_clean: str # Cleaned sentence, search terms replaced with '_TERM_'
-        frd: float # likelihood of this sentence being an FRD
+        frd: int # binary classification of sentence being an FRD
+        frd_likelihood: float # likelihood of sentence being an FRD
         pos_tags: str # Penn Treebank tagged sentence in format 'A/DT _TERM_/JJ culture/NN is/VBZ'
         rating: float # Rating of the FRD
         }

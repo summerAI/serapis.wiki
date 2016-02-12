@@ -27,7 +27,7 @@ All messages should be a subset of the following object:
         frd: int # binary classification of sentence being an FRD
         frd_likelihood: float # likelihood of sentence being an FRD
         pos_tags: str # Penn Treebank tagged sentence in format 'A/DT _TERM_/JJ culture/NN is/VBZ'
-        rating: float # Rating of the FRD
+        rating: float # Relative rating of the FRDs to one another (eg. 1st best, 2nd best, etc)
         }
       ]
     }

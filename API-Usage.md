@@ -1,6 +1,6 @@
 # Submitting words via the API
 
-You can add new words to the pipeline by making a `POST` request to `https://e4h0w58fde.execute-api.us-east-1.amazonaws.com/prod/detect`. 
+You can add new words to the pipeline by making a `POST` request to `https://e4h0w58fde.execute-api.us-east-1.amazonaws.com/prod/detect`. You need to authenticate yourself with your API key, which should be in 
 
 ## Searching for words
 
@@ -17,6 +17,7 @@ If you already have a sentence containing the word, you can skip the search page
 import requests
 r = requests.post(
     url = "https://e4h0w58fde.execute-api.us-east-1.amazonaws.com/prod/detect", 
+    headers = {'x-api-key': 'your_api_key'},
     json = {
         "term": "vichy republican",
         "sentence": "So when Geo, Will uses the term 'Vichy Republican' he is referring to those conservatives that are collaborating with the GOP 'establishment'.",

@@ -31,25 +31,23 @@ ssh-keygen -t rsa
 
 and follow the instructions. This should create `~/.ssh/id_rsa` (your private key -- don't share this!) and `~/.ssh/id_rsa.pub` -- your public key which the server needs to know.
 
-- [ ] `@TODO` Detail how to upload public keys to server
-
-### 4. Create an account on [Diffbot](http://diffbot.com) 
-
-Note the API Key, you'll need it in the next step.
-
-### 5. Set up your local code. 
+### 4. Set up your local code. 
 
 Follow the steps in [[Configuration]] to clone and configure your local code base.
 
-### 6. Set up your configuration file.
+### 5. Set up your configuration file.
 
 In `serapis/config/default.yaml`, change `ec2_ip` to to the IP of your EC2 instance. You can also chose the name of the lambda function in the `lambda_function_name` variable and the `bucket` to use for messaging. Save. 
 
-### 7. Pack your code for deployment
+### 6. Pack your code for deployment
 
-Run `fab pack`. This will log in to the EC2 instance, install all dependencies and zip them. Finally it will download the zip file and add the code. This will create a file called `serapis.lambda.zip`. 
+Run `fab pack`. This will log in to the EC2 instance, install all dependencies and zip them. 
 
-### 8. Set up an S3 bucket
+If you want to know what's happening behind the scenes, I recommend reading [Manuel's article on setting up Lambda for Machine Learning](https://medium.com/@maebert/machine-learning-on-aws-lambda-5dc57127aee1#.8283kavjl)
+
+Finally it will download the zip file and add the code. This will create a file called `serapis.lambda.zip`. 
+
+### 7. Set up an S3 bucket
 
 Run `python serapis/setup.py` to create an S3 bucket called `ai.summer.1mwords.test` (or whatever is in `serapis/config/default.yaml`).
 

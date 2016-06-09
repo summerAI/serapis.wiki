@@ -1,6 +1,17 @@
+# Depoloyment instructions
+
 These are the steps you need to follow to set up deployment of this package to AWS Lambda for the first time. Note that if you only want to run the code locally, you can safely ignore this page and head over to [[Configuration]].
 
-If you only want to deploy the code on an existing setup, you will only need steps [[4|Deployment#4-create-an-account-on-diffbot]], [[5|Deployment#5-set-up-your-local-code]], and [[10|Deployment#10-deploy]].
+## The Shortcut
+
+If you only want to deploy the code on an existing setup, you can use the pre-packaged lambda template. 
+
+1. Execute [[steps 4|Deployment#4-create-an-account-on-diffbot]] and [[5|Deployment#5-set-up-your-local-code]].
+2. Download the [Lambda Bundle](https://s3.amazonaws.com/ai.summer.1mwords.test/serapis.lambda.zip) and place it in your Serapis folder. This is a zip file containing all pre-compiled dependencies you need to run Serapis on AWS Lambda, but not the code of Serapis itself.
+3. Install fabric with `pip install fabric`
+4. Commit changes to your code, and run `fab update deploy` as explained in [[step 10|Deployment#10-deploy]].
+
+## The full Monty
 
 ### 1. Set up IAM
 

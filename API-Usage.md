@@ -1,6 +1,23 @@
 # Submitting words via the API
 
-You can add new words to the pipeline by making a `POST` request to `https://e4h0w58fde.execute-api.us-east-1.amazonaws.com/prod/detect`. You need to authenticate yourself with your API key, which should be present in the header as `x-api-key`.
+You can add new words to the pipeline by making a `POST` request to `https://e4h0w58fde.execute-api.us-east-1.amazonaws.com/prod/detect`. 
+
+### Authentication
+
+You need to authenticate yourself with your API key, which should be present in the header as `x-api-key`.
+
+### API Parameters
+
+| Parameter | Type | Note |
+|-----------|------|------|
+| `word`        | string         | Word to search for |
+| `sentence`    | string         | Full sentence that contains the word |
+| `url`         | URL            | Source for the sentence, required if `sentence` is present |
+| `user`        | string         | _Optional_, indicate user name|
+| `title`       | string         | _Optional_, title of document|
+| `author`      | string         | _Optional_, author of document|
+| `pub_date`    | ISO8601 date   | _Optional_, publication date of document|
+| `crawl_date`  | ISO8601 date   | _Optional_, date the document was retrieved|
 
 ## Searching for words
 
@@ -10,16 +27,6 @@ To crawl the web for definitions, provide a `term` parameter with the request. T
 
 If you already have a sentence containing the word, you can skip the search page by adding a `sentence` and `url` parameter to the request:
 
-| Parameter | Type | Note |
-|-----------|------|------|
-| `word`        | string         | Word to search for |
-| `sentence`    | string         | Full sentence that contains the word |
-| `url`         | URL            | Source for the sentence |
-| `user`        | string         | _Optional_, indicate user name|
-| `title`       | string         | _Optional_, title of document|
-| `author`      | string         | _Optional_, author of document|
-| `pub_date`    | ISO8601 date   | _Optional_, publication date of document|
-| `crawl_date`  | ISO8601 date   | _Optional_, date the document was retrieved|
 
 ISO8601 strings are of the form `2016-05-20` or `2016-05-20T15:30:15`.
 

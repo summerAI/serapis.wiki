@@ -8,7 +8,20 @@ To crawl the web for definitions, provide a `term` parameter with the request. T
 
 ## Skipping the search stage
 
-If you already have a sentence containing the word, you can skip the search page by adding a `sentence` parameter to the request, and optionally, an `url` parameter to indicate the source.
+If you already have a sentence containing the word, you can skip the search page by adding a `sentence` and `url` parameter to the request:
+
+| Parameter | Type | Note |
+|-----------|------|------|
+| `word`        | string         | Word to search for |
+| `sentence`    | string         | Full sentence that contains the word |
+| `url`         | URL            | Source for the sentence |
+| `user`        | string         | _Optional_, indicate user name|
+| `title`       | string         | _Optional_, title of document|
+| `author`      | string         | _Optional_, author of document|
+| `pub_date`    | ISO8601 date   | _Optional_, publication date of document|
+| `crawl_date`  | ISO8601 date   | _Optional_, date the document was retrieved|
+
+ISO8601 strings are of the form `2016-05-20` or `2016-05-20T15:30:15`.
 
 ## Example
 
@@ -21,7 +34,13 @@ r = requests.post(
     json = {
         "term": "vichy republican",
         "sentence": "So when Geo, Will uses the term 'Vichy Republican' he is referring to those conservatives that are collaborating with the GOP 'establishment'.",
-        "url": "https://lobotero.com/2016/03/22/vichy-republican/"
+        "url": "https://lobotero.com/2016/03/22/vichy-republican/",
+        # Optional parameters:
+        "pub_date": "2016-03-22",
+        "author": "Lobotero",
+        "title": "“Vichy” Republican?",
+        "user": "maebert",
+        "crawl_date": "2016-06-02T21:59:34"
     }
 )
 ```
@@ -31,32 +50,25 @@ The result will be a JSON object containing, amongst others, the `frd_likelihood
 
 ```json
 {
-  "hashslug": "vichy-republican:de33b7", 
   "word": "vichy republican", 
-  "urls": [
-    {
-      "url": "https://lobotero.com/2016/03/22/vichy-republican/", 
-      "source": "Lobotero", 
-      "variants": [
-        "Vichy Republican"
-      ], 
-      "sentences": [
-        {
-          "model_creation_date": "20160229231338", 
-          "frd": 1, 
-          "s": "So when Geo, Will uses the term 'Vichy Republican' he is referring to those conservatives that are collaborating with the GOP 'establishment'.", 
-          "pos_tags": "So/RB when/WRB Geo/NNP ,/, Will/NNP uses/VBZ the/DT term/NN '_TERM_/POS '/POS he/PRP is/VBZ referring/VBG to/TO those/DT conservatives/NNS that/WDT are/VBP collaborating/VBG with/IN the/DT GOP/NNP 'establishment/NNP '/POS ./.", 
-          "patterns": [
-            "KO11", 
-            "KO25"
-          ], 
-          "s_clean": "So when Geo, Will uses the term '_TERM_' he is referring to those conservatives that are collaborating with the GOP 'establishment'.", 
-          "frd_likelihood": 0.9933
-        }
-      ], 
-      "readability_score": null
-    }
-  ]
+  "author": "Lobotero", 
+  "url": "https://lobotero.com/2016/03/22/vichy-republican/", 
+  "text": "So when Geo, Will uses the term 'Vichy Republican' he is referring to those conservatives that are collaborating with the GOP 'establishment'.", 
+  "exampleType": "frd", 
+  "score": 1, 
+  "wordVariants": [], 
+  "exampleId": 2778632621, 
+  "pub_date": "2016-03-22", 
+  "frd_rating": 1, 
+  "metadata": {
+    "searchAPI": null, 
+    "user": "maebert",
+    "documentTitle": "“Vichy” Republican?", 
+    "source": "Lobotero", 
+    "crawlDate": "2016-06-02T21:59:34", 
+    "readability": null, 
+    "documentId": 3624324872
+  }
 }
 ```
 
